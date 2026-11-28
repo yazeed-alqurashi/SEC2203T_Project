@@ -1,0 +1,5 @@
+{% if pager.page > 1 or pager.has_next %}<p>
+{% if pager.page > 1 %}<a class="btn light" href="{{ url_for(request.endpoint, q=q, page=pager.page - 1) }}">السابق</a>{% endif %}
+<span class="tag">صفحة {{ pager.page }}</span>
+{% if pager.has_next %}<a class="btn light" href="{{ url_for(request.endpoint, q=q, page=pager.page + 1) }}">التالي</a>{% endif %}
+</p>{% endif %}

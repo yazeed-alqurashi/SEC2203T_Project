@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>اعتماد الدرجات</h1><p>بعد الاعتماد لا يمكن تعديل الدرجة من التطبيق.</p><table><tr><th>الفصل</th><th>الفصل الدراسي</th><th>الدرجات</th><th>المعتمدة</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.class_name }}</td><td>{{ r.term }}</td><td>{{ r.total }}</td><td>{{ r.final_count }}</td><td>{% if r.final_count < r.total %}<form method="post" data-confirm="اعتماد درجات {{ r.class_name }}؟ لا يمكن التراجع من التطبيق."><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="class_id" value="{{ r.class_id }}"><input type="hidden" name="term" value="{{ r.term }}"><button>اعتماد</button></form>{% else %}<span class="tag">معتمدة</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5">لا توجد درجات.</td></tr>{% endfor %}</table></div>{% endblock %}

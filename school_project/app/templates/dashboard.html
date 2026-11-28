@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1>مرحباً، {{ session.name }}</h1>
+<div class="stats">
+{% if stats.students is defined %}<div class="stat"><b>{{ stats.students }}</b><span>طالب نشط</span></div>
+<div class="stat"><b>{{ stats.attendance or 0 }}%</b><span>نسبة الحضور</span></div>{% endif %}
+{% if stats.audit7 is defined %}<div class="stat"><b>{{ stats.audit7 }}</b><span>عمليات مسجّلة في آخر 7 أيام</span></div>
+<div class="stat"><b>{{ stats.failed24 }}</b><span>محاولات دخول فاشلة (24 ساعة)</span></div>{% endif %}
+{% if session.role == 'guardian' %}<div class="stat"><span>يمكنك الاطلاع على بيانات أبنائك ودرجاتهم وحضورهم فقط.</span></div>{% endif %}
+</div>{% endblock %}

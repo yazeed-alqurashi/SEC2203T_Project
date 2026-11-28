@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>الطلاب</h1>
+<form class="row" method="get"><div><label>بحث (الاسم أو الفصل)</label><input name="q" value="{{ q }}"></div>
+<div class="fit"><button>بحث</button></div>
+{% if session.role in ['admin','registrar'] %}<div class="fit"><a class="btn light" href="{{ url_for('student_new') }}">+ إضافة طالب</a></div>{% endif %}</form></div>
+<div class="card"><table><tr><th>#</th><th>الاسم</th><th>الفصل</th><th>الجنس</th><th>الحالة</th>{% if session.role in ['admin','registrar'] %}<th></th>{% endif %}</tr>
+{% for r in rows %}<tr><td>{{ r.student_id }}</td><td>{{ r.full_name }}</td><td>{{ r.class_name }}</td><td>{{ 'ذكر' if r.gender=='M' else 'أنثى' }}</td><td><span class="tag">{{ r.status }}</span></td>
+{% if session.role in ['admin','registrar'] %}<td><a class="btn light" href="{{ url_for('student_edit', sid=r.student_id) }}">تعديل</a>
+{% if session.role == 'admin' %}<form method="post" action="{{ url_for('student_delete', sid=r.student_id) }}" style="display:inline" data-confirm="حذف الطالب نهائياً؟"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="danger">حذف</button></form>{% endif %}</td>{% endif %}</tr>
+{% else %}<tr><td colspan="6">لا توجد نتائج.</td></tr>{% endfor %}</table>{% include "_pager.html" %}</div>{% endblock %}

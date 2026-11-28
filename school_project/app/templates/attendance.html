@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>ملخص الحضور</h1><form class="row" method="get"><div><label>بحث باسم الطالب</label><input name="q" value="{{ q }}"></div><div class="fit"><button>بحث</button></div>{% if session.role != 'guardian' %}<div class="fit"><a class="btn light" href="{{ url_for('attendance_record') }}">تسجيل الحضور</a></div>{% endif %}</form></div>
+<div class="card"><table><tr><th>الطالب</th><th>الفصل</th><th>حضور</th><th>غياب</th><th>تأخر</th><th>بعذر</th></tr>
+{% for r in rows %}<tr><td>{{ r.full_name }}</td><td>{{ r.class_name }}</td><td>{{ r.present_days }}</td><td>{{ r.absent_days }}</td><td>{{ r.late_days }}</td><td>{{ r.excused_days }}</td></tr>
+{% else %}<tr><td colspan="6">لا توجد نتائج.</td></tr>{% endfor %}</table>{% include "_pager.html" %}</div>{% endblock %}

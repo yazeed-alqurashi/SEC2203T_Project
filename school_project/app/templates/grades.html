@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>الدرجات</h1><form class="row" method="get"><div><label>بحث باسم الطالب</label><input name="q" value="{{ q }}"></div><div class="fit"><button>بحث</button></div>{% if session.role == 'teacher' %}<div class="fit"><a class="btn light" href="{{ url_for('grade_new') }}">+ إضافة درجة</a></div>{% endif %}{% if session.role == 'admin' %}<div class="fit"><a class="btn light" href="{{ url_for('grade_finalize') }}">اعتماد الدرجات</a></div>{% endif %}</form></div>
+<div class="card"><table><tr><th>الطالب</th><th>المادة</th><th>الفصل الدراسي</th><th>الدرجة</th><th>الحالة</th></tr>
+{% for r in rows %}<tr><td>{{ r.full_name }}</td><td>{{ r.subject_name }}</td><td>{{ r.term }}</td>
+<td>{% if session.role=='teacher' and not r.is_final %}<form method="post" action="{{ url_for('grade_edit', gid=r.grade_id) }}" style="display:flex;gap:6px"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input class="mini" name="score" type="number" step="0.01" min="0" max="100" value="{{ r.score }}"><button>حفظ</button></form>{% else %}{{ r.score }}{% endif %}</td>
+<td><span class="tag">{{ 'معتمدة' if r.is_final else 'مسودة' }}</span></td></tr>
+{% else %}<tr><td colspan="5">لا توجد نتائج.</td></tr>{% endfor %}</table>{% include "_pager.html" %}</div>{% endblock %}

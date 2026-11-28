@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>سجل التدقيق (آخر العمليات)</h1><table class="audit"><tr><th>الوقت</th><th>الجدول</th><th>العملية</th><th>قبل</th><th>بعد</th><th>المستخدم</th><th>حساب قاعدة البيانات</th></tr>
+{% for a in audit %}<tr><td>{{ a.changed_at }}</td><td>{{ a.table_name }} #{{ a.record_id }}</td><td>{{ a.action }}</td><td>{{ a.old_value or '-' }}</td><td>{{ a.new_value or '-' }}</td><td>{{ a.username or '-' }}</td><td>{{ a.db_user }}</td></tr>
+{% else %}<tr><td colspan="7">لا توجد سجلات.</td></tr>{% endfor %}</table></div>
+<div class="card"><h1>سجل محاولات الدخول</h1><table><tr><th>الوقت</th><th>المستخدم</th><th>النتيجة</th><th>IP</th></tr>
+{% for l in logins %}<tr><td>{{ l.attempted_at }}</td><td>{{ l.username }}</td><td>{{ '✔' if l.success else '✘' }}</td><td>{{ l.ip_address }}</td></tr>{% endfor %}</table></div>{% endblock %}

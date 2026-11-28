@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>المستخدمون</h1><form class="row" method="get"><div><label>بحث (اسم المستخدم أو الاسم)</label><input name="q" value="{{ q }}"></div><div class="fit"><button>بحث</button></div><div class="fit"><a class="btn light" href="{{ url_for('user_new') }}">+ إضافة مستخدم</a></div></form></div>
+<div class="card"><table><tr><th>اسم المستخدم</th><th>الاسم</th><th>الدور</th><th>الحالة</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.username }}</td><td>{{ r.full_name }}</td><td><span class="tag">{{ r.role_name }}</span></td><td>{{ 'نشط' if r.is_active else 'معطّل' }}{% if r.locked %} (مقفل){% endif %}</td><td><a class="btn light" href="{{ url_for('user_edit', uid=r.user_id) }}">تعديل</a></td></tr>
+{% else %}<tr><td colspan="5">لا توجد نتائج.</td></tr>{% endfor %}</table>{% include "_pager.html" %}</div>{% endblock %}

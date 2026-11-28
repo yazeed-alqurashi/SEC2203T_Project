@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>{{ 'تعديل مستخدم: ' ~ u.username if u else 'إضافة مستخدم' }}</h1><form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<div class="row">{% if not u %}<div><label>اسم المستخدم</label><input name="username" required maxlength="50" autocomplete="off"></div>{% endif %}
+<div><label>الاسم الكامل</label><input name="full_name" required maxlength="100" value="{{ u.full_name if u }}"></div>
+<div><label>{{ 'كلمة مرور جديدة (اختياري)' if u else 'كلمة المرور' }}</label><input type="password" name="password" minlength="8" autocomplete="new-password" {{ 'required' if not u }}></div></div><br>
+{% if u %}<p><label><input type="checkbox" name="is_active" value="1" style="width:auto" {{ 'checked' if u.is_active }}> الحساب نشط</label>
+{% if u.locked %}<label><input type="checkbox" name="unlock" value="1" style="width:auto"> إلغاء قفل الحساب</label>{% endif %}</p>
+{% else %}<div class="row"><div><label>الدور</label><select name="role"><option value="registrar">registrar</option><option value="teacher">teacher</option><option value="guardian">guardian</option><option value="admin">admin</option></select></div>
+<div><label>للمعلم: ربط بسجل موجود</label><select name="teacher_id"><option value="">سجل معلم جديد</option>{% for t in teachers %}<option value="{{ t.teacher_id }}">{{ t.full_name }}</option>{% endfor %}</select></div>
+<div><label>لولي الأمر: سجل ولي الأمر</label><select name="guardian_id"><option value="">—</option>{% for g_ in guardians %}<option value="{{ g_.guardian_id }}">{{ g_.full_name }}</option>{% endfor %}</select></div></div><br>{% endif %}
+<button>حفظ</button> <a class="btn light" href="{{ url_for('users') }}">إلغاء</a></form></div>{% endblock %}

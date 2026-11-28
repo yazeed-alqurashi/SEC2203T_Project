@@ -1,0 +1,56 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.my.cnf
+my.cnf
+my.ini
+secrets.*
+credentials.*
+
+# Database backups and local database files
+# (the numbered .sql scripts in school_project/database/ are NOT ignored)
+backups/
+*.sql.gz
+*.sql.zip
+*.dump
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+instance/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*~
+~$*
+
+# Editors and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Personal Claude Code files (CLAUDE.md and PROGRESS.md are shared)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Instructor's material: keep a local copy only
+SEC2203T_Course_Project_Guidelines*.pdf

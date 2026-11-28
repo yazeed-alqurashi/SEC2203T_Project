@@ -1,0 +1,19 @@
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1b2430;--mut:#6b7686;--pri:#1f4e79;--pri2:#2a6aa3;--ok:#1d7a46;--err:#b3261e;--line:#e2e7ee}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+nav{background:var(--pri);color:#fff;display:flex;align-items:center;gap:6px;padding:10px 20px;flex-wrap:wrap}
+nav .brand{font-weight:700;font-size:18px;margin-inline-end:20px}nav a{color:#dbe8f5;text-decoration:none;padding:6px 12px;border-radius:6px}
+nav a:hover{background:var(--pri2);color:#fff}nav .sp{flex:1}nav form{display:inline}
+main{max-width:1050px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 14px}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start}th{background:#f0f3f8;color:var(--mut);font-weight:600}
+input,select{padding:8px 10px;border:1px solid #c9d1dc;border-radius:6px;font:inherit;width:100%}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>*{flex:1;min-width:160px}.row .fit{flex:none;min-width:0}
+button,.btn{background:var(--pri);color:#fff;border:0;border-radius:6px;padding:8px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--pri2)}.danger{background:var(--err)}.light{background:#e9eef5;color:var(--pri)}
+.msg{padding:10px 14px;border-radius:8px;margin-bottom:12px}.msg.ok{background:#e3f4ea;color:var(--ok)}.msg.error{background:#fbe9e7;color:var(--err)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}.stat b{font-size:28px;display:block;color:var(--pri)}.stat span{color:var(--mut);font-size:13px}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}.tag{padding:2px 8px;border-radius:10px;background:#e9eef5;font-size:12px}
+.login{max-width:380px;margin:80px auto}.mini{width:90px}
+.audit{font-size:13px}.audit td{overflow-wrap:anywhere}

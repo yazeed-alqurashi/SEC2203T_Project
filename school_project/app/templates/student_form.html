@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>{{ 'تعديل طالب' if s else 'إضافة طالب' }}</h1>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<div class="row"><div><label>الاسم الكامل</label><input name="full_name" required value="{{ s.full_name if s }}"></div>
+<div><label>تاريخ الميلاد</label><input type="date" name="birth_date" required value="{{ s.birth_date if s }}"></div>
+<div><label>الجنس</label><select name="gender"><option value="M" {{ 'selected' if s and s.gender=='M' }}>ذكر</option><option value="F" {{ 'selected' if s and s.gender=='F' }}>أنثى</option></select></div></div><br>
+<div class="row"><div><label>الفصل</label><select name="class_id">{% for c in classes %}<option value="{{ c.class_id }}" {{ 'selected' if s and s.class_id==c.class_id }}>{{ c.class_name }}</option>{% endfor %}</select></div>
+<div><label>ولي الأمر</label><select name="guardian_id">{% for g in guardians %}<option value="{{ g.guardian_id }}" {{ 'selected' if s and s.guardian_id==g.guardian_id }}>{{ g.full_name }}</option>{% endfor %}</select></div>
+{% if s %}<div><label>الحالة</label><select name="status">{% for st in ['active','graduated','withdrawn'] %}<option {{ 'selected' if s.status==st }}>{{ st }}</option>{% endfor %}</select></div>
+<div><label>رقم الهوية (مُقنَّع ومشفّر)</label><input value="{{ s.masked_id or '-' }}" disabled></div>
+{% else %}<div><label>رقم الهوية (يُخزَّن مشفّراً)</label><input name="national_id" required pattern="[0-9]{10}" maxlength="10"></div>{% endif %}</div><br>
+<button>حفظ</button> <a class="btn light" href="{{ url_for('students') }}">إلغاء</a></form></div>{% endblock %}

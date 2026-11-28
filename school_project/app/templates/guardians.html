@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>أولياء الأمور</h1><form class="row" method="get"><div><label>بحث (الاسم أو الهاتف)</label><input name="q" value="{{ q }}"></div><div class="fit"><button>بحث</button></div><div class="fit"><a class="btn light" href="{{ url_for('guardian_new') }}">+ إضافة ولي أمر</a></div></form></div>
+<div class="card"><table><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>البريد</th><th>الأبناء</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.guardian_id }}</td><td>{{ r.full_name }}</td><td>{{ r.phone }}</td><td>{{ r.email or '-' }}</td><td>{{ r.children }}</td>
+<td><a class="btn light" href="{{ url_for('guardian_edit', gid=r.guardian_id) }}">تعديل</a>
+{% if session.role == 'admin' %}<form method="post" action="{{ url_for('guardian_delete', gid=r.guardian_id) }}" style="display:inline" data-confirm="حذف ولي الأمر نهائياً؟"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="danger">حذف</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">لا توجد نتائج.</td></tr>{% endfor %}</table>{% include "_pager.html" %}</div>{% endblock %}

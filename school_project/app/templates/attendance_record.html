@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>تسجيل الحضور</h1><form class="row" method="get">
+<div><label>الفصل</label><select name="class_id">{% for c in classes %}<option value="{{ c.class_id }}" {{ 'selected' if class_id == c.class_id }}>{{ c.class_name }}</option>{% endfor %}</select></div>
+<div><label>التاريخ</label><input type="date" name="date" value="{{ day }}" max="{{ today }}"></div><div class="fit"><button>عرض</button></div></form></div>
+{% if class_id is not none %}<div class="card"><form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="class_id" value="{{ class_id }}"><input type="hidden" name="date" value="{{ day }}">
+<table><tr><th>الطالب</th><th>الحالة</th><th>ملاحظة</th></tr>
+{% set names = {'present':'حاضر','absent':'غائب','late':'متأخر','excused':'بعذر'} %}
+{% for s in students %}<tr><td>{{ s.full_name }}</td><td><select name="status_{{ s.student_id }}"><option value="">— لم يُسجَّل —</option>{% for st in statuses %}<option value="{{ st }}" {{ 'selected' if s.status == st }}>{{ names[st] }}</option>{% endfor %}</select></td><td><input name="note_{{ s.student_id }}" maxlength="200" value="{{ s.note or '' }}"></td></tr>
+{% else %}<tr><td colspan="3">لا يوجد طلاب.</td></tr>{% endfor %}</table><br>{% if students %}<button>حفظ الحضور</button>{% endif %}</form></div>{% endif %}{% endblock %}

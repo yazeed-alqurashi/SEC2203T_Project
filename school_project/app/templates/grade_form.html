@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>إضافة درجة</h1><form class="row" method="get">
+<div><label>الفصل والمادة</label><select name="assignment_id">{% for a in assignments %}<option value="{{ a.assignment_id }}" {{ 'selected' if chosen and chosen.assignment_id == a.assignment_id }}>{{ a.class_name }} - {{ a.subject_name }}</option>{% endfor %}</select></div>
+<div><label>الفصل الدراسي</label><select name="term">{% for t in [1,2] %}<option {{ 'selected' if term == t }}>{{ t }}</option>{% endfor %}</select></div>
+<div class="fit"><button>عرض الطلاب</button></div></form></div>
+{% if chosen %}<div class="card">{% if students %}<form class="row" method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="assignment_id" value="{{ chosen.assignment_id }}"><input type="hidden" name="term" value="{{ term }}">
+<div><label>الطالب (بدون درجة)</label><select name="student_id">{% for s in students %}<option value="{{ s.student_id }}">{{ s.full_name }}</option>{% endfor %}</select></div>
+<div><label>الدرجة</label><input type="number" step="0.01" min="0" name="score" required></div><div class="fit"><button>حفظ</button></div></form>
+{% else %}<p>جميع طلاب هذا الفصل لديهم درجة في هذه المادة لهذا الفصل الدراسي.</p>{% endif %}</div>{% endif %}{% endblock %}
