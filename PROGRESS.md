@@ -14,6 +14,13 @@ All core features now exist and pass their tests on MariaDB 11.4.14 on Windows. 
 - Windows setup verified with portable MariaDB 11.4.14: database rebuilt with the current schema, 120/120 tests pass, backup `demo` passed, login page loads.
 - Not yet done: macOS setup.
 
+### Security demonstration and test results (2026-11-29)
+
+- `school_project/tests/security_demo.py`: live demonstration of requirements 5.1, 5.2 and 5.4.
+- `docs/03_security_demonstration.md`: captured output and explanation. `docs/04_test_results.md`: results table.
+- Run: automated tests 120/120 (project database), backup checks 22/22 and browser checks 34/34 (temporary server).
+- Still to do: manual checks M01-M12 in the results table, screenshots, and the live demonstration by the team.
+
 ### Security changes in this round
 - National IDs: AES-256-GCM in the application (`national_id.py`); the key is no longer sent to the database.
 - Logout and password reset end all of that user's sessions (`users.session_version`).

@@ -67,7 +67,7 @@ SEC2203T_Project/                 <- repository root, start Claude Code here
     ├── database/02_security.sql  (roles, triggers, procedures, views, privileges)
     ├── database/03_seed.py       (synthetic data)
     ├── database/04_backup_restore.py / .sh
-    └── tests/test_security.py
+    └── tests/                    (test_security.py, security_demo.py)
 ```
 
 ## Architecture
