@@ -18,6 +18,10 @@ Conversations are not shared, so project knowledge must live in this file and in
 10. `database/01_schema.sql` **drops and recreates** `school_db`. Ask before running it on a database that holds data worth keeping. Ask before other schema changes too.
 11. Never write passwords or keys into source files or documents. Never weaken a security rule to make a test pass.
 
+## Current state (2026-11-29)
+
+Features complete; automated checks passed (120 feature and security, 22 backup, 34 browser; see `docs/04_test_results.md`). **Next step: manual check M01**; M01-M12, screenshots, report and presentation remain. Read the HANDOVER section of `PROGRESS.md` first.
+
 ## Overview
 
 A web system for a primary school (grades 1–6) that manages students, guardians, teachers, classes, subjects, grades and attendance, and protects that data.

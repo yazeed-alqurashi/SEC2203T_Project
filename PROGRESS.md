@@ -1,18 +1,39 @@
 # PROGRESS
 
-Last updated: 2026-11-29 – Phase 2 of the work plan (bug fixes and security) finished.
+Last updated: 2026-11-29, end of session.
 
 ## Summary
 
-All core features now exist and pass their tests on MariaDB 11.4.14 on Windows. Not tested on macOS, MySQL or XAMPP. The report and presentation have not been started (on purpose, for now).
+All core features exist and the automated checks passed on MariaDB 11.4.14 on Windows. Manual checks, screenshots, the report and the presentation are not done. macOS, MySQL and XAMPP are untested.
 
-## Where work stopped (2026-11-29)
+## HANDOVER – exact stopping point
 
-- Repository: https://github.com/yazeed-alqurashi/SEC2203T_Project (**public**, started from a single clean commit without secrets or the instructor's PDF). Earlier history is kept in a private backup repository.
-- Added: guardian management, adding grades, recording attendance, finalizing grades, user management, and further security fixes (below).
-- Tests: `tests/test_security.py` **120 passed, 0 failed**; browser check of the new screens 8 passed; earlier role walkthrough passed.
-- Windows setup verified with portable MariaDB 11.4.14: database rebuilt with the current schema, 120/120 tests pass, backup `demo` passed, login page loads.
-- Not yet done: macOS setup.
+- **Stopped at manual check M01** (`docs/04_test_results.md`). The steps were given to Student A; no result has been reported. **M01–M12 are all not yet run.**
+- No screenshots have been saved yet. Save them in `docs/screenshots/`.
+- Just before M01, Student A's database was backed up and rebuilt with clean synthetic data (240 students, 104 users, empty login log). The login page responded. Tests were not run again after this rebuild.
+- No code changes are in progress.
+
+### To resume the manual checks
+1. Start MariaDB, then run `python app.py` from `school_project/app/` and open http://127.0.0.1:5000.
+2. Demo passwords are the `DEMO_*_PASSWORD` values in your own `.env`.
+3. Do one check at a time. Record a result only after the student confirms it; write the tester as "Student A" or "Student B" (no real names).
+
+M01 steps: screenshot the login page (`UI-01-login.png`); log in as `admin1` and screenshot the dashboard (`UI-02-admin-dashboard.png`); open the audit log (`UI-03-audit-log.png`).
+
+Screenshots still planned: guardian and student forms, search, update, delete confirmation and refused delete (M02-M05); attendance, adding a grade, finalizing, 403 page (M06-M09); guardian view, user management, refused login (M10-M11); backup demo, tables, keys, sample data, privileges, hashed passwords, encrypted IDs (M12 and database).
+
+For M06-M09 on freshly seeded data, `teacher1` teaches Grade 1 - B (physical education), among other classes; there are no term 2 or finalized grades yet.
+
+### For the second student (macOS)
+Accept the collaborator invitation, clone, follow the macOS steps in `school_project/README.md` (untested), run `python setup_env.py`, build your own database, run `python tests/test_security.py`, and record the result here. Keep your own copy of the instructor's PDF in the project root (it is ignored by Git).
+
+## Work completed on 2026-11-29
+
+- Repository: https://github.com/yazeed-alqurashi/SEC2203T_Project (**public**; started from a clean commit without secrets or the instructor's PDF; earlier history is in a private backup repository).
+- Phase 1 and 2 drafts in `docs/`.
+- Added guardian management, adding grades, recording attendance, finalizing grades, user management and further security fixes.
+- Windows setup with portable MariaDB 11.4.14 verified.
+- Security demonstration script and documents (below).
 
 ### Security demonstration and test results (2026-11-29)
 
@@ -58,7 +79,7 @@ Drafts written from the current schema and features. **Both students must review
 | 12. Backup | 7, 23, 24 | Python script for Windows/macOS; backup account can read procedures; incomplete files rejected; current data saved before restore; procedure rights re-applied | 22 pass |
 | Tests and docs | 22, 25 | `tests/test_security.py` rewritten; README updated; `.gitattributes` added | see below |
 
-## Final test results (2026-11-29)
+## Earlier test results (bug-fix stage, older version; current results are in docs/04_test_results.md)
 
 Environment: Windows 10, Python 3.12.10, MariaDB 11.4.14, Flask 3.1.3, PyMySQL 1.2.4, bcrypt 5.0.0, Faker 40.63.0.
 
@@ -86,35 +107,26 @@ The per-fix and browser check scripts were temporary and are not in the reposito
 
 ## Requirement status
 
-Done = verified on the test server. Partial = incomplete or not yet shown in the required form.
-
 | Requirement | Status | Notes |
 |---|---|---|
-| 1.1–1.3 Analysis (problem, users, scope, requirements) | Partial | Draft in `docs/`; team review needed |
-| 2.1 Entities and relationships | Partial | Draft in `docs/`; team review needed |
-| 2.2 ER diagram | Partial | Draft in `docs/`; team review needed |
-| 2.3 Relational schema document | Partial | Draft in `docs/`; team review needed |
-| 3.1–3.3 Database, constraints, sample data | Done | MariaDB only |
-| 4.1–4.2 Interfaces and technology | Done | |
-| 4.3 Add, Update, Delete, Search | Done | All four for students; see gaps |
-| 5.1 Authentication and access control | Done | See limitations |
-| 5.2 Data protection and privacy | Done | See limitations |
-| 5.3 Backup and recovery demonstrated | Partial | Works in testing; must be demonstrated and documented by the team |
-| 5.4 Password encryption demonstrated | Partial | bcrypt verified; demonstration pending |
-| 6.1–6.2 Test features and security rules | Partial | Automated tests pass; results needed in the report |
-| 6.3 Debug and finalize | Partial | |
-| Report (7 sections) | Missing | |
-| Working prototype with test data | Partial | Must run on the demo computer |
-| Presentation | Missing | |
-
-Submission checklist: 1 unknown (approval); 10 missing; 2, 3, 4, 8, 9, 11 partial; 5, 6, 7 done on the test server; 12 unknown.
+| Idea approval and registration form | Unknown | Confirm with the instructor |
+| 1.1-1.3 System analysis | Drafted | `docs/01_system_analysis.md`; team review needed |
+| 2.1-2.3 Entities, ER diagram, relational schema | Drafted | `docs/02_database_design.md`, `er_diagram.png`; review needed |
+| 3.1-3.3 Database, constraints, sample data | Done | Tested on MariaDB, Windows only |
+| 4.1-4.3 Interfaces; add, update, delete, search | Done | Automated checks passed; manual checks pending |
+| 5.1-5.4 Security | Implemented and demonstrated by script | `docs/03_security_demonstration.md`; team demonstration and screenshots pending |
+| 6.1-6.3 Testing | Partial | Automated passed; manual M01-M12 not run |
+| Report (7 sections) | Not assembled | Material for sections 2-4 and 6 exists; screenshots missing |
+| Working prototype with test data | Done on Student A's PC | Confirm on the demo computer |
+| Presentation, every member explains their role | Not started | |
 
 ## Next tasks, in priority order
 
-1. The second student accepts the collaborator invitation, clones, sets up on macOS and records results.
-2. Both review the documents in `docs/`.
-3. Record test evidence and screenshots, then write the report and prepare the presentation.
-4. Do not put names or student IDs in this public repository; add them to the submitted report only.
+1. Confirm instructor approval, the Week 15 date, and that a public repository is allowed.
+2. Invite the second student (if not done); they set up on macOS.
+3. Run manual checks M01-M12 and take screenshots.
+4. Review the documents in `docs/`.
+5. Write the report in the PDF's seven sections, then prepare the presentation and roles.
 
 ## Notes for the next person
 
